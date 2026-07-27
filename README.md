@@ -16,5 +16,6 @@ https://github.com/Klerith/fernando-skills
 npx skills@latest add Klerith/fernando-skills
 ```
 
-
+### actualizado 26/07/2026
+ultimos spec: 01, 02 y 03; posible 04
 
