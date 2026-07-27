@@ -1,6 +1,6 @@
 # SPEC 03 — Local scores in the leaderboards
 
-> **Status:** Draft
+> **Status:** Aprobado
 > **Depends on:** SPEC 01
 > **Date:** 2026-07-26
 > **Objective:** Show the player's locally saved scores as a separate "TUS MARCAS" block beneath the seeded leaderboards on the game detail and hall of fame screens.

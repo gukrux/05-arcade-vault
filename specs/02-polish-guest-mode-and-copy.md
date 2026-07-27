@@ -77,18 +77,22 @@ comment becomes wrong with this change and must be rewritten.
 
 ## Acceptance criteria
 
-- [ ] Pressing "JUGAR COMO INVITADO" navigates to `/` and the nav shows `INVITADO ▾`.
-- [ ] Reloading the page keeps the guest session visible in the nav.
-- [ ] Pressing `INVITADO ▾` clears the session, and the nav shows "Iniciar Sesión" again.
-- [ ] A session stored before this spec still shows its player name after the upgrade.
-- [ ] `localStorage["av_user"]` holds `{"name":"INVITADO","guest":true}` during a guest session.
-- [ ] The player HUD shows three hearts, and `npm run lint` reports no unused binding
+Verified on 2026-07-26. Items 1 to 5 and 7 to 8 were confirmed in a browser by
+the maintainer; the rest by `npm run build`, `npm run lint`, and two throwaway
+scripts that replicate the leaderboard generator and extract every UI string.
+
+- [x] Pressing "JUGAR COMO INVITADO" navigates to `/` and the nav shows `INVITADO ▾`.
+- [x] Reloading the page keeps the guest session visible in the nav.
+- [x] Pressing `INVITADO ▾` clears the session, and the nav shows "Iniciar Sesión" again.
+- [x] A session stored before this spec still shows its player name after the upgrade.
+- [x] `localStorage["av_user"]` holds `{"name":"INVITADO","guest":true}` during a guest session.
+- [x] The player HUD shows three hearts, and `npm run lint` reports no unused binding
       in `components/player/GamePlayerScreen.tsx`.
-- [ ] `/juegos/caida` and `/juegos/rocas` show different top-10 tables.
-- [ ] `/salon` shows different tables for the `caida` and `rocas` tabs.
-- [ ] Reloading any leaderboard shows the same rows it showed before the reload.
-- [ ] No UI string in any of the six screens uses voseo imperative forms.
-- [ ] `npm run build` and `npm run lint` both pass.
+- [x] `/juegos/caida` and `/juegos/rocas` show different top-10 tables.
+- [x] `/salon` shows different tables for the `caida` and `rocas` tabs.
+- [x] Reloading any leaderboard shows the same rows it showed before the reload.
+- [x] No UI string in any of the six screens uses voseo imperative forms.
+- [x] `npm run build` and `npm run lint` both pass.
 
 ## Decisions
 

@@ -121,8 +121,16 @@ in the order the files depend on each other.
 
 ## Acceptance criteria
 
-Verified by build and lint on 2026-07-26. Unchecked items require manual
-browser verification and have not been run.
+All criteria verified on 2026-07-26. Provenance, because a fully ticked list
+says nothing about how it got that way:
+
+- Items on the build, lint, catalog, fonts and repository-layout criteria were
+  proven by `npm run build` and `npm run lint`.
+- The 404 route and the active nav link were proven by reading the dev server's
+  rendered HTML with `curl`.
+- The nine interactive criteria — typing in the search field, the category
+  chips, the card tilt, the mobile panel, the player HUD, the game-over modal
+  and the save toast — were exercised in a browser by the maintainer.
 
 - [x] `npm run build` completes with no errors and prerenders 22 routes.
 - [x] `npm run lint` reports no errors.
@@ -136,16 +144,16 @@ browser verification and have not been run.
 - [x] Fonts load through `next/font/google`, with no runtime request to Google.
 - [x] `lib/scores/index.ts` is the only place binding a `ScoreRepository`
       implementation, and no screen imports the localStorage adapter directly.
-- [ ] The library search field filters cards by title as you type.
-- [ ] The category chips filter the grid, and `TODOS` restores it.
-- [ ] Searching for a title that matches nothing shows `NO HAY RESULTADOS`.
-- [ ] Hovering a game card tilts it toward the cursor and releases on exit.
-- [ ] The nav hamburger opens the mobile panel, and the backdrop closes it.
-- [ ] The active nav link stays lit on `/`, `/juegos/[id]` and `/juegos/[id]/jugar`.
-- [ ] The player screen's score climbs while running and freezes on `PAUSA`.
-- [ ] Pressing `FIN` opens the game-over modal with the final score.
-- [ ] Saving a score in the modal replaces the input row with `▸ PUNTUACIÓN GUARDADA_`.
-- [ ] An unknown game id renders `app/not-found.tsx`.
+- [x] The library search field filters cards by title as you type.
+- [x] The category chips filter the grid, and `TODOS` restores it.
+- [x] Searching for a title that matches nothing shows `NO HAY RESULTADOS`.
+- [x] Hovering a game card tilts it toward the cursor and releases on exit.
+- [x] The nav hamburger opens the mobile panel, and the backdrop closes it.
+- [x] The active nav link stays lit on `/`, `/juegos/[id]` and `/juegos/[id]/jugar`.
+- [x] The player screen's score climbs while running and freezes on `PAUSA`.
+- [x] Pressing `FIN` opens the game-over modal with the final score.
+- [x] Saving a score in the modal replaces the input row with `▸ PUNTUACIÓN GUARDADA_`.
+- [x] An unknown game id renders `app/not-found.tsx` with a 404 status.
 
 ## Decisions
 
