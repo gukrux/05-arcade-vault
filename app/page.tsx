@@ -1,17 +1,17 @@
-import { LibraryBrowser } from "@/components/library/LibraryBrowser";
-import { GAMES } from "@/lib/games/catalog";
+import type { Metadata } from "next";
+import { HomeScreen } from "@/components/home/HomeScreen";
+import { RevealObserver } from "@/components/home/RevealObserver";
 
-export default function LibraryPage() {
+export const metadata: Metadata = {
+  title: "ARCADE VAULT",
+  description: "El arcade clásico está de vuelta. Juega gratis en tu navegador.",
+};
+
+export default function Page() {
   return (
-    <div className="fade-in">
-      <section className="av-hero">
-        <h1 className="flicker">ARCADE VAULT</h1>
-        <div className="sub">
-          INSERTA UNA MONEDA PARA JUGAR <span className="blink">_</span>
-        </div>
-      </section>
-
-      <LibraryBrowser games={GAMES} />
-    </div>
+    <>
+      <RevealObserver />
+      <HomeScreen />
+    </>
   );
 }
