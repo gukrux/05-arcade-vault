@@ -1,6 +1,6 @@
 # SPEC 02 — Polish: guest mode, dead state, Spanish register
 
-> **Status:** Aprobado
+> **Status:** Implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-07-26
 > **Objective:** Make guest mode observable in the UI, remove the dead `lives` state in the player screen, fix the leaderboard seed collision, and unify every Spanish UI string to a neutral register.
