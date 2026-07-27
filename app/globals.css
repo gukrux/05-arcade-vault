@@ -17,6 +17,7 @@
 @import "./styles/player.css";
 @import "./styles/auth.css";
 @import "./styles/hall.css";
+@import "./styles/home.css";
 
 /* helpers last so they can override */
 @import "./styles/utilities.css";

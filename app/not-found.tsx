@@ -18,7 +18,7 @@ export default function NotFound() {
         >
           Esta ranura está vacía. Vuelve al vault y elige otro juego.
         </p>
-        <Link href="/" className="btn lg">
+        <Link href="/biblioteca" className="btn lg">
           VOLVER AL VAULT
         </Link>
       </div>

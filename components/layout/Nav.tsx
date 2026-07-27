@@ -13,7 +13,8 @@ export function Nav() {
 
   // The library tab stays lit while browsing a game or playing it, because
   // those screens are reached from the library.
-  const libraryActive = pathname === "/" || pathname.startsWith("/juegos");
+  const homeActive = pathname === "/";
+  const libraryActive = pathname.startsWith("/biblioteca") || pathname.startsWith("/juegos");
   const hallActive = pathname === "/salon";
   const authActive = pathname === "/acceso";
 
@@ -29,7 +30,10 @@ export function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={cls(libraryActive)}>
+          <Link href="/" className={cls(homeActive)}>
+            Inicio
+          </Link>
+          <Link href="/biblioteca" className={cls(libraryActive)}>
             Biblioteca
           </Link>
           <Link href="/salon" className={cls(hallActive)}>
@@ -72,7 +76,10 @@ export function Nav() {
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
-        <Link href="/" className={cls(libraryActive)} onClick={close}>
+        <Link href="/" className={cls(homeActive)} onClick={close}>
+          Inicio
+        </Link>
+        <Link href="/biblioteca" className={cls(libraryActive)} onClick={close}>
           Biblioteca
         </Link>
         <Link href="/salon" className={cls(hallActive)} onClick={close}>

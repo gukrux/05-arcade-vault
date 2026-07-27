@@ -17,12 +17,12 @@ export function AuthForm() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     signIn({ name: toPlayerName(user), guest: false });
-    router.push("/");
+    router.push("/biblioteca");
   };
 
   const playAsGuest = () => {
     continueAsGuest();
-    router.push("/");
+    router.push("/biblioteca");
   };
 
   return (
