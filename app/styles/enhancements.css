@@ -1,0 +1,85 @@
+/* ===== ARCADE VAULT — additions on top of the reference stylesheet =====
+   Everything the original styles.css did not cover lives here, so the ported
+   files stay verifiably 1:1 with the template. Nothing below changes the
+   default look: it only shows up for keyboard users, screen readers, and
+   visitors who asked for less motion. */
+
+/* ----- skip link ----- */
+.av-skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -120%);
+  z-index: 100;
+  padding: 12px 18px;
+  font-family: var(--pixel);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  background: var(--bg-2);
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  transition: transform 140ms ease;
+}
+.av-skip-link:focus-visible { transform: translate(-50%, 0); }
+
+/* ----- keyboard focus -----
+   The template styles :hover only, and clears outlines on inputs. Without
+   this, tabbing through the arcade is invisible. */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.btn:focus-visible {
+  color: var(--cyan);
+  box-shadow: 0 0 14px rgba(0, 245, 255, 0.55), inset 0 0 8px rgba(0, 245, 255, 0.35);
+}
+.btn.magenta:focus-visible {
+  color: var(--magenta);
+  outline-color: var(--magenta);
+  box-shadow: 0 0 14px rgba(255, 0, 110, 0.55), inset 0 0 8px rgba(255, 0, 110, 0.35);
+}
+.btn.yellow:focus-visible {
+  color: var(--yellow);
+  outline-color: var(--yellow);
+  box-shadow: 0 0 14px rgba(245, 255, 0, 0.6), inset 0 0 8px rgba(245, 255, 0, 0.35);
+}
+.chip:focus-visible { color: var(--ink); }
+.av-nav .links a:focus-visible { color: var(--ink); }
+.field input:focus-visible,
+.av-search input:focus-visible,
+.modal .input-row input:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ----- card link -----
+   Stretches the title anchor over the whole card so the card is one tab stop
+   and one click target, instead of a div with an onClick handler. */
+.card-link { display: inline-block; }
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.card:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 18px 40px -10px rgba(0, 245, 255, 0.4), 0 0 0 1px rgba(0, 245, 255, 0.3);
+}
+.card:focus-within::before { opacity: 0.5; }
+
+/* ----- reduced motion -----
+   The arcade look leans on looping animations (flicker, blink, scrolling grid,
+   pulse, bob, drift). Honour the OS-level request to stop them, but keep the
+   one-shot entrance animations' end state so nothing renders invisible. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .av-bg::before { animation: none; }
+  .card:hover { transform: none; }
+  .toast-saved { width: 22ch; border-right-color: transparent; }
+  .hall-table .tr { opacity: 1; }
+}

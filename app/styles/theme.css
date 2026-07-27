@@ -1,0 +1,56 @@
+/* ===== ARCADE VAULT — design tokens =====
+   Tailwind v4 CSS-first theme. Tokens declared here generate utilities
+   (bg-bg-2, text-neon-cyan, font-pixel, border-line, ...).
+   The raw aliases in :root below keep the hand-written component CSS
+   readable (var(--cyan)) while pointing at a single source of truth. */
+
+@theme {
+  /* surfaces */
+  --color-bg: #0a0a0f;
+  --color-bg-2: #0f0f18;
+  --color-bg-3: #15151f;
+
+  /* text */
+  --color-ink: #e6e9ff;
+  --color-ink-dim: #8a8fb5;
+  --color-ink-faint: #4a4f70;
+
+  /* neon accents */
+  --color-neon-cyan: #00f5ff;
+  --color-neon-magenta: #ff006e;
+  --color-neon-yellow: #f5ff00;
+  --color-neon-green: #00ff88;
+
+  /* podium */
+  --color-gold: #ffcf3a;
+  --color-silver: #c7d0e0;
+  --color-bronze: #d97a3a;
+
+  /* hairlines */
+  --color-line: rgba(0, 245, 255, 0.18);
+  --color-line-2: rgba(255, 255, 255, 0.06);
+
+  /* typography — the --font-* variables come from next/font in app/layout.tsx */
+  --font-pixel: var(--font-press-start), system-ui, monospace;
+  --font-mono: var(--font-jetbrains-mono), var(--font-courier-prime), "Courier New", monospace;
+}
+
+:root {
+  --bg: var(--color-bg);
+  --bg-2: var(--color-bg-2);
+  --bg-3: var(--color-bg-3);
+  --ink: var(--color-ink);
+  --ink-dim: var(--color-ink-dim);
+  --ink-faint: var(--color-ink-faint);
+  --cyan: var(--color-neon-cyan);
+  --magenta: var(--color-neon-magenta);
+  --yellow: var(--color-neon-yellow);
+  --green: var(--color-neon-green);
+  --gold: var(--color-gold);
+  --silver: var(--color-silver);
+  --bronze: var(--color-bronze);
+  --line: var(--color-line);
+  --line-2: var(--color-line-2);
+  --pixel: var(--font-pixel);
+  --mono: var(--font-mono);
+}
