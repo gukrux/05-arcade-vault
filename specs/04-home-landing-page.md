@@ -1,6 +1,6 @@
 # SPEC 04 — Home landing page
 
-> **Status:** Aprobado
+> **Status:** Implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-07-26
 > **Objective:** Turn `/` into the ARCADE VAULT landing page from
@@ -144,24 +144,31 @@ inside their components: they are copy, not data.
 
 ## Acceptance criteria
 
-- [ ] `/` renders the landing page and `/biblioteca` renders the game grid.
-- [ ] The nav shows four items — `Inicio`, `Biblioteca`, `Salón de la Fama`,
+All 11 criteria pass: 3 verified by `grep`/code inspection, 2 verified by
+`npm run build` and `npm run lint`, and 6 verified with Playwright against the
+running dev server (headless Chromium, real scrolling, and a
+`javaScriptEnabled: false` context), checking both markup and the browser
+console across `/`, `/biblioteca`, `/juegos/caida`, `/juegos/caida/jugar`,
+`/salon` and `/acceso`.
+
+- [x] `/` renders the landing page and `/biblioteca` renders the game grid.
+- [x] The nav shows four items — `Inicio`, `Biblioteca`, `Salón de la Fama`,
       plus the auth button — and exactly one link carries `.active` on each of
       `/`, `/biblioteca`, `/juegos/caida` and `/salon`.
-- [ ] No file under `app/` or `components/` links to `/` except the nav logo.
-- [ ] The hero shows the three title lines `EL ARCADE` / `CLÁSICO ESTÁ` /
+- [x] No file under `app/` or `components/` links to `/` except the nav logo.
+- [x] The hero shows the three title lines `EL ARCADE` / `CLÁSICO ESTÁ` /
       `DE VUELTA` and two CTAs pointing to `/biblioteca` and `/acceso`.
-- [ ] The game rail shows the first six entries of `GAMES`, each linking to
+- [x] The game rail shows the first six entries of `GAMES`, each linking to
       `/juegos/<id>`.
-- [ ] The activity panel renders 7 ticker rows and 5 top-player rows read from
+- [x] The activity panel renders 7 ticker rows and 5 top-player rows read from
       `lib/home/activity.ts`, with the first three rows carrying
       `top1` / `top2` / `top3`.
-- [ ] The pricing section renders the `$0 / SIEMPRE` card with its six bullets
+- [x] The pricing section renders the `$0 / SIEMPRE` card with its six bullets
       and the three FAQ items.
-- [ ] Loading `/` produces no React hydration warning in the console.
-- [ ] With JavaScript disabled every section of `/` is visible.
-- [ ] `npm run build` and `npm run lint` both pass with no new warnings.
-- [ ] All new UI copy is Spanish; all identifiers and comments are English.
+- [x] Loading `/` produces no React hydration warning in the console.
+- [x] With JavaScript disabled every section of `/` is visible.
+- [x] `npm run build` and `npm run lint` both pass with no new warnings.
+- [x] All new UI copy is Spanish; all identifiers and comments are English.
 
 ## Decisions
 
