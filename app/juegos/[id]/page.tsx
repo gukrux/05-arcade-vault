@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Leaderboard } from "@/components/detail/Leaderboard";
+import { LocalScores } from "@/components/scores/LocalScores";
 import { formatScore } from "@/lib/format";
 import { GAMES, findGame } from "@/lib/games/catalog";
 import { detailSeed, seededScores } from "@/lib/leaderboard/seeded-scores";
@@ -80,6 +81,7 @@ export default async function GameDetailPage({ params }: Props) {
 
       <aside>
         <Leaderboard rows={scores} />
+        <LocalScores gameId={game.id} />
       </aside>
     </div>
   );

@@ -69,3 +69,27 @@
 .lb-row.top1 .rk, .lb-row.top1 .sc { color: var(--gold); text-shadow: 0 0 6px rgba(255,207,58,0.6); }
 .lb-row.top2 .rk, .lb-row.top2 .sc { color: var(--silver); text-shadow: 0 0 6px rgba(199,208,224,0.5); }
 .lb-row.top3 .rk, .lb-row.top3 .sc { color: var(--bronze); text-shadow: 0 0 6px rgba(217,122,58,0.5); }
+
+/* The player's own scores. Same panel as the house ranking above it, marked
+   with the green rail the player HUD already uses for "you". */
+.leaderboard-local {
+  margin-top: 16px;
+  border-left: 2px solid var(--green);
+}
+.leaderboard-local h3 {
+  color: var(--green);
+  text-shadow: 0 0 8px rgba(0,255,136,0.5);
+}
+.lb-date {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  letter-spacing: 0.1em;
+}
+.lb-empty {
+  margin: 0;
+  padding: 18px 16px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-dim);
+}
