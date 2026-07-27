@@ -1,6 +1,6 @@
 # SPEC 03 — Local scores in the leaderboards
 
-> **Status:** Aprobado
+> **Status:** Implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-07-26
 > **Objective:** Show the player's locally saved scores as a separate "TUS MARCAS" block beneath the seeded leaderboards on the game detail and hall of fame screens.
@@ -57,18 +57,34 @@ through the `ScoreRepository` port defined in SPEC 01.
 
 ## Acceptance criteria
 
-- [ ] With no saved scores for a game, its detail screen shows the `TUS MARCAS`
+All 10 criteria pass: 5 verified by code inspection and the build, 5 verified by
+the user in a browser.
+
+| # | Criterion | Verified by |
+| --- | --- | --- |
+| 1 | With no saved scores for a game, its detail screen shows the `TUS MARCAS` empty state instead of an empty panel. | Browser |
+| 2 | Saving a score in the player modal and returning to that game's detail screen shows the entry under `TUS MARCAS`. | Browser |
+| 3 | The entry's score renders with thousands separators, via `formatScore()`. | `components/scores/LocalScores.tsx` |
+| 4 | Entries under `TUS MARCAS` are ordered highest score first. | `lib/scores/local-storage-repository.ts` — `.sort((a, b) => b.score - a.score)` |
+| 5 | A score saved for one game does not appear under another game's `TUS MARCAS`. | `lib/scores/local-storage-repository.ts` — `.filter((e) => e.game === gameId)` |
+| 6 | Switching tabs in `/salon` swaps the `TUS MARCAS` block to the selected game. | Browser |
+| 7 | Loading a detail screen produces no hydration warning in the console. | Browser |
+| 8 | The seeded leaderboard above `TUS MARCAS` is unchanged: same rows, same order. | Browser |
+| 9 | `app/juegos/[id]/page.tsx` has no `"use client"` directive. | `npm run build` — route still listed as `● (SSG)`, 8 prerendered paths |
+| 10 | `npm run build` and `npm run lint` both pass. | Both clean |
+
+- [x] With no saved scores for a game, its detail screen shows the `TUS MARCAS`
       empty state instead of an empty panel.
-- [ ] Saving a score in the player modal and returning to that game's detail
+- [x] Saving a score in the player modal and returning to that game's detail
       screen shows the entry under `TUS MARCAS`.
-- [ ] The entry's score renders with thousands separators, via `formatScore()`.
-- [ ] Entries under `TUS MARCAS` are ordered highest score first.
-- [ ] A score saved for one game does not appear under another game's `TUS MARCAS`.
-- [ ] Switching tabs in `/salon` swaps the `TUS MARCAS` block to the selected game.
-- [ ] Loading a detail screen produces no hydration warning in the console.
-- [ ] The seeded leaderboard above `TUS MARCAS` is unchanged: same rows, same order.
-- [ ] `app/juegos/[id]/page.tsx` has no `"use client"` directive.
-- [ ] `npm run build` and `npm run lint` both pass.
+- [x] The entry's score renders with thousands separators, via `formatScore()`.
+- [x] Entries under `TUS MARCAS` are ordered highest score first.
+- [x] A score saved for one game does not appear under another game's `TUS MARCAS`.
+- [x] Switching tabs in `/salon` swaps the `TUS MARCAS` block to the selected game.
+- [x] Loading a detail screen produces no hydration warning in the console.
+- [x] The seeded leaderboard above `TUS MARCAS` is unchanged: same rows, same order.
+- [x] `app/juegos/[id]/page.tsx` has no `"use client"` directive.
+- [x] `npm run build` and `npm run lint` both pass.
 
 ## Decisions
 
