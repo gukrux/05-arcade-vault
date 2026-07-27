@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Read-only design templates, not part of the build.
+    "references/**",
   ]),
 ]);
 

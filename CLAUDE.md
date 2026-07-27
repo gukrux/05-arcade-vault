@@ -4,6 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
+## Skills
+
+Usa siempre /frontend-design para diseñar la interfaz de usuario.
+
+
 ## Commands
 
 ```bash
