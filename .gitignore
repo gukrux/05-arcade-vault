@@ -41,4 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 # screenshots
-/.playwright-screenshot
+/.playwright-screenshot/*
+!.playwright-screenshot/.gitkeep
+
+/.playwright-mcp/*
+!.playwright-mcp/.gitkeep
+
