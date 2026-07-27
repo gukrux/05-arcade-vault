@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { LocalScores } from "@/components/scores/LocalScores";
 import { useSession } from "@/lib/auth/session-context";
 import { formatScore } from "@/lib/format";
 import { GAMES, findGame } from "@/lib/games/catalog";
@@ -116,6 +117,8 @@ export function HallOfFameScreen() {
           </>
         )}
       </div>
+
+      <LocalScores gameId={tab} />
 
       <div style={{ textAlign: "center", marginTop: 32 }}>
         <Link href="/" className="btn lg">
