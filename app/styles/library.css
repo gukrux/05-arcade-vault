@@ -23,9 +23,6 @@
   letter-spacing: 0.2em;
   color: var(--yellow);
 }
-.av-hero .sub .blink { animation: blink 1.2s steps(1,end) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-
 .av-filters {
   display: flex;
   gap: 12px;

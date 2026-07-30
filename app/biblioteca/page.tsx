@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import { LibraryBrowser } from "@/components/library/LibraryBrowser";
+import { GAMES } from "@/lib/games/catalog";
+
+export const metadata: Metadata = {
+  title: "Biblioteca · ARCADE VAULT",
+  description: "Explorá el catálogo completo de juegos arcade retro.",
+};
+
+export default function LibraryPage() {
+  return (
+    <div className="fade-in">
+      <section className="av-hero">
+        <h1 className="flicker">ARCADE VAULT</h1>
+        <div className="sub">
+          INSERTA UNA MONEDA PARA JUGAR <span className="blink">_</span>
+        </div>
+      </section>
+
+      <LibraryBrowser games={GAMES} />
+    </div>
+  );
+}
