@@ -1,6 +1,6 @@
 # SPEC 05 — Página About (Acerca de)
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 04
 > **Fecha:** 2026-07-31
 > **Objetivo:** Portar `references/templates/home-about/about.jsx` a `/acerca-de` — misión, highlights y formulario de contacto simulado — y agregar el link "Acerca de" al nav.
@@ -107,24 +107,24 @@ highlights y los 3 tips de contacto quedan como literales dentro de
 
 ## Criterios de aceptación
 
-- [ ] `/acerca-de` renderiza el hero de misión, los 3 highlights (`HEART`,
+- [x] `/acerca-de` renderiza el hero de misión, los 3 highlights (`HEART`,
       `BROWSER`, `PLANT`) y el bloque de contacto.
-- [ ] El nav muestra cinco ítems — `Inicio`, `Biblioteca`, `Salón de la Fama`,
+- [x] El nav muestra cinco ítems — `Inicio`, `Biblioteca`, `Salón de la Fama`,
       `Acerca de`, más el botón de auth — y exactamente un link lleva
       `.active` en cada una de `/`, `/biblioteca`, `/salon` y `/acerca-de`.
-- [ ] El link "Acerca de" está presente tanto en la barra desktop como en el
+- [x] El link "Acerca de" está presente tanto en la barra desktop como en el
       panel mobile.
-- [ ] Enviar el formulario con algún campo vacío dispara la animación de
+- [x] Enviar el formulario con algún campo vacío dispara la animación de
       shake y no muestra el panel de éxito.
-- [ ] Enviar el formulario con los 3 campos completos reemplaza el form por
+- [x] Enviar el formulario con los 3 campos completos reemplaza el form por
       el panel `terminal-success`, mostrando el nombre en mayúsculas dentro
       del mensaje.
-- [ ] El botón "ENVIAR OTRO MENSAJE" del panel de éxito vuelve a mostrar el
+- [x] El botón "ENVIAR OTRO MENSAJE" del panel de éxito vuelve a mostrar el
       formulario vacío.
-- [ ] Con JavaScript deshabilitado, `/acerca-de` es completamente legible
+- [x] Con JavaScript deshabilitado, `/acerca-de` es completamente legible
       (ninguna sección queda oculta por `.reveal`).
-- [ ] `npm run build` y `npm run lint` pasan sin warnings nuevos.
-- [ ] Todo el copy de UI nueva está en español; identificadores y
+- [x] `npm run build` y `npm run lint` pasan sin warnings nuevos.
+- [x] Todo el copy de UI nueva está en español; identificadores y
       comentarios en inglés.
 
 ## Decisiones tomadas y descartadas
