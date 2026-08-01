@@ -38,6 +38,7 @@
 .btn.lg { padding: 16px 28px; font-size: 12px; }
 .btn.xl { padding: 20px 36px; font-size: 14px; letter-spacing: 0.2em; }
 .btn.pulse { animation: pulse 1.6s ease-in-out infinite; }
+.btn.press:active { transform: translateY(3px) scale(0.99); box-shadow: 0 0 6px rgba(0,245,255,0.2) inset; }
 @keyframes pulse {
   0%, 100% { box-shadow: 0 0 0 transparent, inset 0 0 0 transparent; }
   50% { box-shadow: 0 0 20px var(--cyan), inset 0 0 12px rgba(0,245,255,0.45); }
