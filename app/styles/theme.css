@@ -20,6 +20,7 @@
   --color-neon-magenta: #ff006e;
   --color-neon-yellow: #f5ff00;
   --color-neon-green: #00ff88;
+  --color-red: #ff5f56;
 
   /* podium */
   --color-gold: #ffcf3a;
@@ -46,6 +47,7 @@
   --magenta: var(--color-neon-magenta);
   --yellow: var(--color-neon-yellow);
   --green: var(--color-neon-green);
+  --red: var(--color-red);
   --gold: var(--color-gold);
   --silver: var(--color-silver);
   --bronze: var(--color-bronze);
