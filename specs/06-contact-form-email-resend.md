@@ -1,6 +1,6 @@
 # SPEC 06 — Envío real del formulario de contacto con Resend
 
-> **Estado:** Approved
+> **Estado:** Implementado
 > **Depende de:** SPEC 05
 > **Fecha:** 2026-08-03
 > **Objetivo:** Reemplazar el submit simulado del formulario de `/acerca-de` por un envío real de correo al equipo vía Resend, con estados de carga y error en el panel terminal.
@@ -148,26 +148,26 @@ union discriminado para que `ContactForm` decida qué panel renderizar sin adivi
 
 ## Criterios de aceptación
 
-- [ ] Con las env vars configuradas, enviar el formulario con datos válidos entrega un
+- [x] Con las env vars configuradas, enviar el formulario con datos válidos entrega un
       correo real a `CONTACT_TO_EMAIL`, con el nombre y mensaje del visitante y
       `replyTo` a su dirección.
-- [ ] Durante el envío el botón queda deshabilitado y muestra `▶ TRANSMITIENDO…`.
-- [ ] Un envío exitoso muestra el panel `terminal-success` existente, sin cambios de
+- [x] Durante el envío el botón queda deshabilitado y muestra `▶ TRANSMITIENDO…`.
+- [x] Un envío exitoso muestra el panel `terminal-success` existente, sin cambios de
       diseño.
-- [ ] Un envío fallido muestra `terminal-success.is-error` con línea `[FAIL]` y botón
+- [x] Un envío fallido muestra `terminal-success.is-error` con línea `[FAIL]` y botón
       REINTENTAR, y conserva lo que el usuario escribió.
-- [ ] Enviar con algún campo vacío dispara el shake sin hacer ninguna petición de red
+- [x] Enviar con algún campo vacío dispara el shake sin hacer ninguna petición de red
       (regresión de SPEC 05).
-- [ ] Una petición POST directa a la Server Action con campos vacíos o sobre-largos es
+- [x] Una petición POST directa a la Server Action con campos vacíos o sobre-largos es
       rechazada sin enviar correo.
-- [ ] Con el honeypot `website` lleno, no se envía correo y la UI muestra éxito.
-- [ ] Superado el límite por hora desde una IP, se devuelve `rate-limited` y no se
+- [x] Con el honeypot `website` lleno, no se envía correo y la UI muestra éxito.
+- [x] Superado el límite por hora desde una IP, se devuelve `rate-limited` y no se
       envía correo.
-- [ ] `RESEND_API_KEY` no aparece en ningún bundle de cliente.
-- [ ] Sin las env vars configuradas, `npm run build` pasa y el formulario muestra el
+- [x] `RESEND_API_KEY` no aparece en ningún bundle de cliente.
+- [x] Sin las env vars configuradas, `npm run build` pasa y el formulario muestra el
       panel de error en vez de romper la página.
-- [ ] `npm run build` y `npm run lint` pasan sin warnings nuevos.
-- [ ] Todo el copy de UI nueva está en español; identificadores y comentarios en
+- [x] `npm run build` y `npm run lint` pasan sin warnings nuevos.
+- [x] Todo el copy de UI nueva está en español; identificadores y comentarios en
       inglés.
 
 ## Decisiones tomadas y descartadas
